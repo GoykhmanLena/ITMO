@@ -6,6 +6,7 @@ import org.springframework.stereotype.Repository;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import ru.labs.model.Movie;
 import ru.labs.model.Person;
 
 @Repository
@@ -44,7 +45,15 @@ public class PersonDao {
     }
 
     public void delete(Person person) {
-        em.remove(em.contains(person) ? person : em.merge(person));
+        Person managedPerson = em.contains(person) ? person : em.merge(person);
+        List<Movie> relatedMovies = em.createQuery(
+                "SELECT m FROM Movie m WHERE m.operator = :p OR m.director = :p OR m.screenwriter = :p", Movie.class)
+                .setParameter("p", managedPerson)
+                .getResultList();
+        for (Movie movie : relatedMovies) {
+            em.remove(movie);
+        }
+        em.remove(managedPerson);
     }
 
     @SuppressWarnings("unchecked")

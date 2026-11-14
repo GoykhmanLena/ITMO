@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset lab1:03-insert-data splitStatements:true endDelimiter:$$
 DO $$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM app_users WHERE username = 'user1') THEN

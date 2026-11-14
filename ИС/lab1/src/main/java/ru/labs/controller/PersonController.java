@@ -133,6 +133,7 @@ public class PersonController {
         personService.delete(id);
 
         messagingTemplate.convertAndSend("/topic/persons", "update");
+        messagingTemplate.convertAndSend("/topic/movies", "update");
 
         return "redirect:/persons";
     }

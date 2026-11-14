@@ -1,0 +1,1024 @@
+{
+  "info": {
+    "_postman_id": "6801e81f-9b36-4f3c-91d4-857cda876491",
+    "name": "IS_lab1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.info.requestName.includes('login') && !pm.info.requestName.includes('register')) {",
+          "    if (!pm.collectionVariables.get('sessionCookie')) {",
+          "        pm.sendRequest({",
+          "            url: pm.variables.get('baseUrl') + '/login',",
+          "            method: 'POST',",
+          "            header: { 'Content-Type': 'application/x-www-form-urlencoded' },",
+          "            body: {",
+          "                mode: 'urlencoded',",
+          "                urlencoded: [",
+          "                    { key: 'username', value: pm.variables.get('username') },",
+          "                    { key: 'password', value: pm.variables.get('password') }",
+          "                ]",
+          "            }",
+          "        }, function (err, res) {",
+          "            if (!err && res) {",
+          "                var setCookie = res.headers.get('Set-Cookie');",
+          "                if (setCookie) {",
+          "                    var match = setCookie.match(/JSESSIONID=([^;]+)/);",
+          "                    if (match) {",
+          "                        pm.collectionVariables.set('sessionCookie', match[1]);",
+          "                    }",
+          "                }",
+          "            }",
+          "        });",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://158.160.226.227:8080",
+      "type": "string"
+    },
+    {
+      "key": "sessionCookie",
+      "value": "4DB4F9C2A8A30C297CD7C81620885C43",
+      "type": "string"
+    },
+    {
+      "key": "movieId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "personId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "user1",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "123",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "var setCookie = pm.response.headers.get('Set-Cookie');",
+                  "if (setCookie) {",
+                  "    var match = setCookie.match(/JSESSIONID=([^;]+)/);",
+                  "    if (match) {",
+                  "        pm.collectionVariables.set('sessionCookie', match[1]);",
+                  "        console.log('Saved sessionCookie:', match[1]);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "login page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "register page",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/logout",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Persons",
+      "item": [
+        {
+          "name": "get all",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/persons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "persons"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "new page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/persons/new",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "persons",
+                "new"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/persons",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "persons"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Christopher Nolan",
+                  "type": "text"
+                },
+                {
+                  "key": "eyeColor",
+                  "value": "GREEN",
+                  "type": "text"
+                },
+                {
+                  "key": "hairColor",
+                  "value": "BLACK",
+                  "type": "text"
+                },
+                {
+                  "key": "weight",
+                  "value": "75",
+                  "type": "text"
+                },
+                {
+                  "key": "location.x",
+                  "value": "100",
+                  "type": "text"
+                },
+                {
+                  "key": "location.y",
+                  "value": "200.5",
+                  "type": "text"
+                },
+                {
+                  "key": "location.name",
+                  "value": "London Studio",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "edit page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/persons/{{personId}}/edit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "persons",
+                "{{personId}}",
+                "edit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/persons/{{personId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "persons",
+                "{{personId}}"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Christopher Nolan (Updated)",
+                  "type": "text"
+                },
+                {
+                  "key": "eyeColor",
+                  "value": "BLACK",
+                  "type": "text"
+                },
+                {
+                  "key": "hairColor",
+                  "value": "ORANGE",
+                  "type": "text"
+                },
+                {
+                  "key": "weight",
+                  "value": "78",
+                  "type": "text"
+                },
+                {
+                  "key": "location.x",
+                  "value": "150",
+                  "type": "text"
+                },
+                {
+                  "key": "location.y",
+                  "value": "250.75",
+                  "type": "text"
+                },
+                {
+                  "key": "location.name",
+                  "value": "Hollywood",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/persons/{{personId}}/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "persons",
+                "{{personId}}",
+                "delete"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Movies",
+      "item": [
+        {
+          "name": "get all",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movies?page=0&nameFilter=&sort=id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movies"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "nameFilter",
+                  "value": ""
+                },
+                {
+                  "key": "sort",
+                  "value": "id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get by id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movies/{{movieId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movies",
+                "{{movieId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "new page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movies/new",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movies",
+                "new"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movies",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movies"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Inception",
+                  "type": "text"
+                },
+                {
+                  "key": "tagline",
+                  "value": "Your mind is the scene of the crime",
+                  "type": "text"
+                },
+                {
+                  "key": "genre",
+                  "value": "FANTASY",
+                  "type": "text"
+                },
+                {
+                  "key": "budget",
+                  "value": "160000000.0",
+                  "type": "text"
+                },
+                {
+                  "key": "totalBoxOffice",
+                  "value": "836800000",
+                  "type": "text"
+                },
+                {
+                  "key": "usaBoxOffice",
+                  "value": "292576195.0",
+                  "type": "text"
+                },
+                {
+                  "key": "oscarsCount",
+                  "value": "4",
+                  "type": "text"
+                },
+                {
+                  "key": "goldenPalmCount",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "length",
+                  "value": "148",
+                  "type": "text"
+                },
+                {
+                  "key": "mpaaRating",
+                  "value": "PG_13",
+                  "type": "text"
+                },
+                {
+                  "key": "coordinates.x",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "coordinates.y",
+                  "value": "20.5",
+                  "type": "text"
+                },
+                {
+                  "key": "operator.id",
+                  "value": "{{personId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "director.id",
+                  "value": "{{personId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "screenwriter.id",
+                  "value": "{{personId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "edit page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movies/{{movieId}}/edit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movies",
+                "{{movieId}}",
+                "edit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movies/{{movieId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movies",
+                "{{movieId}}"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "Inception (Extended Edition)",
+                  "type": "text"
+                },
+                {
+                  "key": "tagline",
+                  "value": "The dream is real",
+                  "type": "text"
+                },
+                {
+                  "key": "genre",
+                  "value": "THRILLER",
+                  "type": "text"
+                },
+                {
+                  "key": "budget",
+                  "value": "165000000.0",
+                  "type": "text"
+                },
+                {
+                  "key": "totalBoxOffice",
+                  "value": "850000000",
+                  "type": "text"
+                },
+                {
+                  "key": "usaBoxOffice",
+                  "value": "300000000.0",
+                  "type": "text"
+                },
+                {
+                  "key": "oscarsCount",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "goldenPalmCount",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "length",
+                  "value": "155",
+                  "type": "text"
+                },
+                {
+                  "key": "mpaaRating",
+                  "value": "PG_13",
+                  "type": "text"
+                },
+                {
+                  "key": "coordinates.x",
+                  "value": "12",
+                  "type": "text"
+                },
+                {
+                  "key": "coordinates.y",
+                  "value": "22.0",
+                  "type": "text"
+                },
+                {
+                  "key": "operator.id",
+                  "value": "{{personId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "director.id",
+                  "value": "{{personId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "screenwriter.id",
+                  "value": "{{personId}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/movies/{{movieId}}/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "movies",
+                "{{movieId}}",
+                "delete"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Special",
+      "item": [
+        {
+          "name": "page",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/special",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "special"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete by genre",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/special/delete-by-genre",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "special",
+                "delete-by-genre"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "genre",
+                  "value": "HORROR",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "search by name",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/special/search-by-name?prefix=Inc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "special",
+                "search-by-name"
+              ],
+              "query": [
+                {
+                  "key": "prefix",
+                  "value": "Inc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "genre less than",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/special/genre-less-than?genre=THRILLER",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "special",
+                "genre-less-than"
+              ],
+              "query": [
+                {
+                  "key": "genre",
+                  "value": "THRILLER"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "directors no oscars",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/special/directors-no-oscars",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "special",
+                "directors-no-oscars"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "redistribute oscars",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "JSESSIONID={{sessionCookie}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/special/redistribute-oscars",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "special",
+                "redistribute-oscars"
+              ]
+            },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "from",
+                  "value": "HORROR",
+                  "type": "text"
+                },
+                {
+                  "key": "to",
+                  "value": "FANTASY",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

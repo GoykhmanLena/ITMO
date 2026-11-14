@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset lab1:01-create-functions splitStatements:true endDelimiter:$$
 CREATE OR REPLACE FUNCTION delete_movies_by_genre(p_genre VARCHAR)
 RETURNS VOID AS $$
 BEGIN

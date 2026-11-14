@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset lab1:00-create-tables splitStatements:true
 CREATE TABLE IF NOT EXISTS app_users (
     id BIGSERIAL PRIMARY KEY,
     username VARCHAR(255) NOT NULL UNIQUE,
@@ -36,9 +39,9 @@ CREATE TABLE IF NOT EXISTS movies (
     budget REAL NOT NULL,
     total_box_office BIGINT NOT NULL,
     mpaa_rating VARCHAR(50),
-    director_id BIGINT REFERENCES persons(id) ON DELETE SET NULL,
-    screenwriter_id BIGINT REFERENCES persons(id) ON DELETE SET NULL,
-    operator_id BIGINT NOT NULL REFERENCES persons(id) ON DELETE RESTRICT,
+    director_id BIGINT REFERENCES persons(id) ON DELETE CASCADE,
+    screenwriter_id BIGINT REFERENCES persons(id) ON DELETE CASCADE,
+    operator_id BIGINT NOT NULL REFERENCES persons(id) ON DELETE CASCADE,
     length BIGINT NOT NULL,
     golden_palm_count INT NOT NULL,
     usa_box_office REAL NOT NULL,
