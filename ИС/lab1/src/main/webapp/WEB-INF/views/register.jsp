@@ -32,6 +32,13 @@
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" placeholder="Create a password" required/>
                 </div>
+                <div style="margin-bottom: 16px;">
+                    <label for="role" style="display: block; margin-bottom: 6px;">Выберите статус (роль):</label>
+                    <select name="role" id="role" required style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #d1d5db;">
+                        <option value="USER">Обычный пользователь (USER)</option>
+                        <option value="ADMIN">Администратор (ADMIN)</option>
+                    </select>
+                </div>
                 <button type="submit" class="btn btn-success" style="width: 100%; margin-top: 10px;">Create Account</button>
             </form>
 

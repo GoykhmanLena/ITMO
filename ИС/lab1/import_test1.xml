@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<movies>
+    <!-- Фильм 1 -->
+    <movie>
+        <name>Inception Test</name>
+        <coordinates>
+            <x>10</x>
+            <y>20.5</y>
+        </coordinates>
+        <oscarsCount>4</oscarsCount>
+        <budget>160000000.00</budget>
+        <totalBoxOffice>828000000</totalBoxOffice>
+        <mpaaRating>PG_13</mpaaRating>
+        <director>
+            <name>Christopher Nolan Test</name>
+            <weight>80</weight>
+            <eyeColor>GREEN</eyeColor>
+            <location>
+                <x>51</x>
+                <y>-0.1</y>
+                <name>London</name>
+            </location>
+        </director>
+        <operator>
+            <name>Wally Pfister Test</name>
+            <weight>75</weight>
+            <eyeColor>BLACK</eyeColor>
+            <location>
+                <x>41</x>
+                <y>-87</y>
+                <name>Chicago</name>
+            </location>
+        </operator>
+        <length>148</length>
+        <goldenPalmCount>1</goldenPalmCount>
+        <usaBoxOffice>292000000.00</usaBoxOffice>
+        <tagline>Your mind is the scene of the crime</tagline>
+        <genre>ADVENTURE</genre>
+    </movie>
+
+    <!-- Фильм 2 -->
+    <movie>
+        <name>Interstellar Test</name>
+        <coordinates>
+            <x>15</x>
+            <y>25.5</y>
+        </coordinates>
+        <oscarsCount>1</oscarsCount>
+        <budget>165000000.00</budget>
+        <totalBoxOffice>701000000</totalBoxOffice>
+        <mpaaRating>PG_13</mpaaRating>
+        <director>
+            <name>Christopher Nolan Test</name>
+            <weight>80</weight>
+            <eyeColor>GREEN</eyeColor>
+            <location>
+                <x>51</x>
+                <y>-0.1</y>
+                <name>London</name>
+            </location>
+        </director>
+        <operator>
+            <name>Hoyte van Hoytema Test</name>
+            <weight>85</weight>
+            <eyeColor>GREEN</eyeColor>
+            <location>
+                <x>47</x>
+                <y>8</y>
+                <name>Zurich</name>
+            </location>
+        </operator>
+        <length>169</length>
+        <goldenPalmCount>-1</goldenPalmCount>
+        <usaBoxOffice>188000000.00</usaBoxOffice>
+        <tagline>Mankind was born on Earth. It was never meant to die here.</tagline>
+        <genre>ADVENTURE</genre>
+    </movie>
+
+    <movie>
+        <name>The third Test</name>
+        <coordinates>
+            <x>15</x>
+            <y>17.5</y>
+        </coordinates>
+        <oscarsCount>4</oscarsCount>
+        <budget>160000000.00</budget>
+        <totalBoxOffice>828000000</totalBoxOffice>
+        <mpaaRating>PG_13</mpaaRating>
+        <director>
+            <name>Burubum Test</name>
+            <weight>80</weight>
+            <eyeColor>GREEN</eyeColor>
+            <location>
+                <x>51</x>
+                <y>-0.1</y>
+                <name>London</name>
+            </location>
+        </director>
+        <operator>
+            <name>Wally Pfister Test</name>
+            <weight>75</weight>
+            <eyeColor>BLACK</eyeColor>
+            <location>
+                <x>41</x>
+                <y>-87</y>
+                <name>Chicago</name>
+            </location>
+        </operator>
+        <length>123</length>
+        <goldenPalmCount>1</goldenPalmCount>
+        <usaBoxOffice>292000000.00</usaBoxOffice>
+        <tagline>Your mind is the scene of the crime</tagline>
+        <genre>ADVENTURE</genre>
+    </movie>
+</movies>

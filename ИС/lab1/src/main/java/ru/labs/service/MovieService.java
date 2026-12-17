@@ -5,12 +5,19 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Propagation;
 
 import ru.labs.dao.MovieDao;
 import ru.labs.dto.MovieDto;
+import ru.labs.exception.DuplicateEntityException;
 import ru.labs.model.Movie;
 import ru.labs.model.MovieGenre;
+
+import java.util.Set;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.Validator;
 
 @Service
 @Transactional
@@ -18,11 +25,13 @@ public class MovieService {
 
     private final MovieDao movieDao;
     private final PersonService personService;
+    private final Validator validator;
 
     @Autowired
-    public MovieService(MovieDao movieDao, PersonService personService) {
+    public MovieService(MovieDao movieDao, PersonService personService, Validator validator) {
         this.movieDao = movieDao;
         this.personService = personService;
+        this.validator = validator;
     }
 
     @Transactional(readOnly = true)
@@ -48,6 +57,7 @@ public class MovieService {
         return movieDao.count(nameFilter);
     }
 
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     public void delete(Long id) {
         Movie movie = movieDao.findById(id);
         if (movie != null) {
@@ -77,21 +87,47 @@ public class MovieService {
         movieDao.redistributeOscars(from, to);
     }
 
+    @Transactional(propagation = Propagation.REQUIRES_NEW, isolation = Isolation.SERIALIZABLE)
     public MovieDto create(MovieDto dto) {
+        Set<ConstraintViolation<MovieDto>> violations = validator.validate(dto);
+        if (!violations.isEmpty()) {
+            String errorDetails = violations.stream()
+                    .map(v -> v.getPropertyPath() + " " + v.getMessage())
+                    .collect(Collectors.joining("; "));
+            throw new IllegalArgumentException("Ошибка валидации: " + errorDetails);
+        }
+
+        validateUniqueness(dto, null);
+
         Movie movie = new Movie();
         copyEditableFields(dto, movie);
         movieDao.save(movie);
         return convertToDto(movie);
     }
 
+    @Transactional(isolation = Isolation.SERIALIZABLE)
     public MovieDto update(Long id, MovieDto dto) {
         Movie movie = movieDao.findById(id);
         if (movie == null) {
             return null;
         }
+
+        validateUniqueness(dto, id);
+
         copyEditableFields(dto, movie);
         movieDao.update(movie);
         return convertToDto(movie);
+    }
+
+    private void validateUniqueness(MovieDto dto, Long currentMovieId) {
+        if (movieDao.existsByCoordinates(dto.getCoordinates().getX(), dto.getCoordinates().getY(), currentMovieId)) {
+            throw new DuplicateEntityException("Фильм с такими координатами уже существует");
+        }
+
+        Long directorId = dto.getDirector() != null ? dto.getDirector().getId() : null;
+        if (directorId != null && movieDao.existsByNameAndDirector(dto.getName(), directorId, currentMovieId)) {
+            throw new DuplicateEntityException("Этот режиссер уже выпустил фильм с таким названием");
+        }
     }
 
     private void copyEditableFields(MovieDto source, Movie target) {

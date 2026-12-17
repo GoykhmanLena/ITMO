@@ -20,8 +20,18 @@
                 <a href="${pageContext.request.contextPath}/movies" class="nav-link active">Movies</a>
                 <a href="${pageContext.request.contextPath}/persons" class="nav-link">Persons</a>
                 <a href="${pageContext.request.contextPath}/special" class="nav-link">Special Operations</a>
+                <a href="${pageContext.request.contextPath}/import" class="nav-link">Import</a>
             </nav>
             <div class="navbar-actions">
+                <c:if test="${not empty currentUsername}">
+                    <div class="user-info">
+                        Пользователь: <strong class="username">${currentUsername}</strong>
+                        Статус:
+                        <span class="badge ${currentUserRole == 'ADMIN' ? 'badge-admin' : 'badge-user'}">
+                            ${currentUserRole}
+                        </span>
+                    </div>
+                </c:if>
                 <a href="${pageContext.request.contextPath}/logout" class="btn btn-secondary btn-sm">Log out</a>
             </div>
         </div>

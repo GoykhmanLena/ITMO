@@ -25,8 +25,8 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public String registerUser(@RequestParam String username, @RequestParam String password, Model model) {
-        boolean success = authService.registerUser(username, password);
+    public String registerUser(@RequestParam String username, @RequestParam String password, @RequestParam String role, Model model) {
+        boolean success = authService.registerUser(username, password, role);
 
         if (!success) {
             model.addAttribute("error", "Имя пользователя уже занято!");

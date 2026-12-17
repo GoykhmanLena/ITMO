@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<movies>
+    <!-- Фильм 1 -->
+    <movie>
+        <name>Minions</name>
+        <coordinates>
+            <x>121</x>
+            <y>201</y>
+        </coordinates>
+        <oscarsCount>2</oscarsCount>
+        <budget>123654.00</budget>
+        <totalBoxOffice>8753468</totalBoxOffice>
+        <mpaaRating>PG_13</mpaaRating>
+        <director>
+            <name>Max</name>
+            <weight>69</weight>
+            <eyeColor>GREEN</eyeColor>
+            <location>
+                <x>81</x>
+                <y>7</y>
+                <name>London</name>
+            </location>
+        </director>
+        <operator>
+            <name>Antonio</name>
+            <weight>75</weight>
+            <eyeColor>BLACK</eyeColor>
+            <location>
+                <x>41</x>
+                <y>-87</y>
+                <name>Chicago</name>
+            </location>
+        </operator>
+        <length>125</length>
+        <goldenPalmCount>1</goldenPalmCount>
+        <usaBoxOffice>55434.00</usaBoxOffice>
+        <tagline>The best</tagline>
+        <genre>ADVENTURE</genre>
+    </movie>
+</movies>

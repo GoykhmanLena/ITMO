@@ -108,4 +108,42 @@ public class MovieDao {
                 .setParameter("to", toGenre.name())
                 .getSingleResult();
     }
+
+    // уникальность: имя фильма + режиссер
+    public boolean existsByNameAndDirector(String name, Long directorId, Long excludeMovieId) {
+        if (directorId == null) return false;
+
+        String jpql = "SELECT COUNT(m) FROM Movie m WHERE m.name = :name AND m.director.id = :dirId";
+        if (excludeMovieId != null) {
+            jpql += " AND m.id != :excludeId"; // при обновлении фильма исключаем его самого из проверки
+        }
+
+        var query = em.createQuery(jpql, Long.class)
+                .setParameter("name", name)
+                .setParameter("dirId", directorId);
+
+        if (excludeMovieId != null) {
+            query.setParameter("excludeId", excludeMovieId);
+        }
+
+        return query.getSingleResult() > 0;
+    }
+
+    // уникальность: координаты
+    public boolean existsByCoordinates(Long x, Float y, Long excludeMovieId) {
+        String jpql = "SELECT COUNT(m) FROM Movie m WHERE m.coordinates.x = :x AND m.coordinates.y = :y";
+        if (excludeMovieId != null) {
+            jpql += " AND m.id != :excludeId";
+        }
+
+        var query = em.createQuery(jpql, Long.class)
+                .setParameter("x", x)
+                .setParameter("y", y);
+
+        if (excludeMovieId != null) {
+            query.setParameter("excludeId", excludeMovieId);
+        }
+
+        return query.getSingleResult() > 0;
+    }
 }

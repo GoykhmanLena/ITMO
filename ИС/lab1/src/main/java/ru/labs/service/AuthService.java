@@ -21,7 +21,7 @@ public class AuthService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public boolean registerUser(String username, String password) {
+    public boolean registerUser(String username, String password, String role) {
         if (userDao.findByUsername(username) != null) {
             return false;
         }
@@ -29,6 +29,7 @@ public class AuthService {
         AppUser newUser = new AppUser();
         newUser.setUsername(username);
         newUser.setPassword(passwordEncoder.encode(password));
+        newUser.setRole(role.toUpperCase());
         userDao.save(newUser);
 
         return true;

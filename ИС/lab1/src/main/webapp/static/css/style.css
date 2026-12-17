@@ -705,3 +705,41 @@ tbody tr:hover {
     font-size: 0.9rem;
     color: var(--text-muted);
 }
+
+/* Стили для блока пользователя в шапке */
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-info {
+    font-size: 0.9em;
+    color: #374151;
+    display: flex;
+    align-items: center;
+}
+
+.username {
+    margin-left: 4px;
+    margin-right: 12px;
+}
+
+/* Стили для бейджей статуса */
+.badge {
+    margin-left: 6px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.badge-admin {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.badge-user {
+    background-color: #d1fae5;
+    color: #065f46;
+}

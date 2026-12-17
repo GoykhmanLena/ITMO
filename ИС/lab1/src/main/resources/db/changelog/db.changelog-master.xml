@@ -10,5 +10,6 @@
     <include file="db/changelog/changes/01-create-functions.sql" />
     <include file="db/changelog/changes/02-add-constraints.sql" />
     <include file="db/changelog/changes/03-insert-data.sql" />
+    <include file="db/changelog/changes/04-add-history-and-roles.sql" />
 
 </databaseChangeLog>
